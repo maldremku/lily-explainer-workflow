@@ -12,11 +12,12 @@
 
 已经有偏好的话，可以一起给出受众、发布平台、画幅、目标时长、配音和可用素材。横版默认 1080p、30 fps，原速口播约 90–120 秒，成片默认以 1.25 倍速导出并保留音高。
 
-## 单独使用自定义 Skills
+## 在本项目中单独调用自定义 Skills
 
-只想选定本期风格时，可以调用 `$lily-creative-style`，并附上主题、文章或参考图。要单独安装，把 `skills/lily-creative-style/` 放入个人 Skills 目录。若希望离线查阅示意图，可同时复制根目录的 `STYLE-GUIDE.md` 和 `assets/style-guide/` 到该 Skill 的相同相对位置。 [Creative Style Skill](skills/lily-creative-style/SKILL.md) · [带图风格指南](STYLE-GUIDE.md)
+在 Codex 中打开本仓库，从项目内调用以下两个 Skill。仓库已在 `.agents/skills/` 提供入口。
 
-只想为分镜选素材时，可以调用 `$lily-asset-strategy`，并附上分镜、风格或可用素材库。要单独安装，把仓库内的 `skills/lily-asset-strategy/` 放入个人 Skills 目录。 [素材策略说明](skills/lily-asset-strategy/SKILL.md)
+- `$lily-creative-style` 根据文章、主题或参考图比较风格，并编写本期风格说明。 [Creative Style Skill](skills/lily-creative-style/SKILL.md) · [带图风格指南](STYLE-GUIDE.md)
+- `$lily-asset-strategy` 根据分镜、风格和可用素材库，为每个镜头规划并登记素材。 [Asset Strategy Skill](skills/lily-asset-strategy/SKILL.md)
 
 ## 每期怎么走
 

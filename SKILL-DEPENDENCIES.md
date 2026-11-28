@@ -16,4 +16,6 @@
 - [lily-asset-strategy](skills/lily-asset-strategy/SKILL.md) 用于按分镜规划和登记素材。
 - [lily-doubao-voice-clone](.agents/skills/lily-doubao-voice-clone/SKILL.md) 用于豆包复刻音色配音，使用时需配置 `DOUBAO_API_KEY` 和已获授权的音色。
 
+- [lily-pexels](.agents/skills/lily-pexels/SKILL.md) 是随项目提供的 **可选（Optional）** Skill。需要用 Pexels 检索素材时配置 `PEXELS_API_KEY`。
+
 微信和 ima 接入、图像生成、Python、Node.js、Remotion 和 FFmpeg 的配置见 [环境说明](references/setup.md)。

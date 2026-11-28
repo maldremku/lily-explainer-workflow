@@ -19,6 +19,8 @@
 - `$lily-creative-style` 根据文章、主题或参考图比较风格，并编写本期风格说明。 [Creative Style Skill](skills/lily-creative-style/SKILL.md) · [带图风格指南](STYLE-GUIDE.md)
 - `$lily-asset-strategy` 根据分镜、风格和可用素材库，为每个镜头规划并登记素材。 [Asset Strategy Skill](skills/lily-asset-strategy/SKILL.md)
 
+需要补充实拍素材时，也可以调用 `$lily-pexels` 搜索照片和视频。有合适的已有素材时可以直接复用。 [lily-pexels](.agents/skills/lily-pexels/SKILL.md)
+
 ## 每期怎么走
 
 1. **选题与事实核查。** 确定视频要回答的问题，把关键说法和证据写进单集底稿。

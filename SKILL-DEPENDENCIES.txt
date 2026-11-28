@@ -1,0 +1,23 @@
+Lily Explainer Workflow 外部 Skill 清单
+
+1. human-writing
+   用途  润色中文口播，让台词更接近日常说话。
+   来源  https://github.com/KKKKhazix/human-writing
+   获取  从仓库获取完整的 human-writing Skill 目录，保留其随附文件。
+   配置  放入本项目的 .agents/skills/human-writing/。
+   何时需要  希望使用 human-writing 润色时。也可以使用本项目的离线口播规则。
+
+2. doubao-voice-clone
+   用途  用已授权的豆包复刻音色，把口播稿按段合成为音频。
+   来源  项目维护者提供的 Skill 包。
+   获取  向维护者获取完整目录，包含 SKILL.md、scripts/ 和 references/。
+   配置  放入本项目的 .agents/skills/doubao-voice-clone/。
+         通过安全配置提供 DOUBAO_API_KEY 和有权使用的音色 ID。
+   何时需要  使用豆包合成配音时。已有配音可以直接导入。
+
+随本项目提供
+  lily-creative-style 和 lily-asset-strategy 的项目内入口已随仓库提供。
+
+其他环境配置
+  微信与 ima 读取接入、图像生成、Python、Node.js、Remotion 和 FFmpeg
+  的配置见 README.md 与 references/setup.md。

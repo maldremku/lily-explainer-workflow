@@ -36,7 +36,7 @@
 | 初始化、处理音频与检查成片 | Python 3、FFmpeg、ffprobe。 |
 | 渲染样片和成片 | Node.js、npm、Remotion，以及可用的 Chrome 或 Chromium。 |
 
-工作流会按本期需求提示缺少的配置。详细检查项见 [环境与离线口播](references/setup.md)。
+工作流会按本期需求提示缺少的配置。需要另行获取的 Skills 见 [外部 Skill 清单（TXT）](SKILL-DEPENDENCIES.txt)。详细检查项见 [环境与离线口播](references/setup.md)。
 
 ## 从终端运行
 

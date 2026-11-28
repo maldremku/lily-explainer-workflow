@@ -19,7 +19,7 @@ description: Lily 科普视频工作流。用户给文章、ima 笔记或微信�
 
 ## 单集素材策略（Asset Strategy）
 
-按镜头的表达需求规划素材，使用 [素材策略与记录模板](references/asset-strategy.md) 填写单集 asset-policy.md。结合适配度、授权、准确性与修改成本，优先复用合适的自有或外部授权素材，再考虑加工、原创生成或程序化制作。创作风格可以搭配任何符合要求的素材来源。保留原件和加工版的对应关系。
+在分镜与素材阶段使用自定义 Skill [lily-asset-strategy](skills/lily-asset-strategy/SKILL.md)，按已确认的风格和镜头需求完成单集 `asset-policy.md` 与 `asset-list.md`。
 
 ## 样片风格验收
 

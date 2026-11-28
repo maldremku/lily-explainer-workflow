@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lily-Video-Workflow"
+  short_description: "从文章、微信或 ima 笔记制作可编辑科普视频，支持样片审阅和增量修改"
+  default_prompt: "请用 $lily-video-workflow 把我提供的文章做成科普视频。"

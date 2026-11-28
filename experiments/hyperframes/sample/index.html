@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080">
+<title>一张账单，两份保险</title>
+<link rel="stylesheet" href="look.css">
+<script src="assets/gsap.min.js"></script>
+</head>
+<body>
+<main id="root" data-composition-id="lily-ep002" data-start="0" data-duration="30" data-width="1920" data-height="1080" data-fps="30">
+<div class="clip desk" id="desk" data-start="0" data-duration="28.3" data-track-index="0">
+<header class="header"><small>一张账单，两份保险</small><strong>住院费用怎么报？</strong></header>
+<footer class="source">原文案例示意 · 以实际结算凭证与保单条款为准</footer></div>
+<section id="scene-01" class="clip note-scene" data-start="0" data-duration="12.5" data-track-index="1" data-track-kind="graphics">
+<article class="bill" id="bill-before">
+ <div class="tape"></div><div class="bill-header">住院结算单 <span>示意</span></div><h2>小美的住院账单</h2>
+ <div class="row">住院费用 <strong>10<small> 万元</small></strong></div>
+ <div class="row">医保已补偿 <strong>5<small> 万元</small></strong></div>
+ <div class="row pending">剩余待核对 <strong>5<small> 万元</small></strong></div></article>
+<div id="opening-note" class="paper-note"><h1 class="question">剩下的钱，<br>两份能接着报吗？</h1>
+<div id="policy-labels"><span class="policy">惠民保</span><span class="policy">百万医疗险</span></div></div></section>
+<section id="scene-02" class="clip note-scene" data-start="12.5" data-duration="15.8" data-track-index="1" data-track-kind="graphics">
+<article class="bill" id="bill-after">
+ <div class="tape"></div><div class="bill-header">住院结算单 <span>示意</span></div><h2>小美的住院账单</h2>
+ <div class="row">住院费用 <strong>10<small> 万元</small></strong></div>
+ <div class="row">医保已补偿 <strong>5<small> 万元</small></strong><i id="strike" class="strike"></i></div>
+ <div class="row pending">剩余待核对 <strong>5<small> 万元</small></strong></div></article>
+<div id="check-note" class="paper-note"><h2 class="question">再翻保单核对</h2><ol class="checks">
+<li id="coverage"><span>01</span>保障范围</li><li id="deductible"><span>02</span>免赔额</li><li id="rate"><span>03</span>赔付比例</li></ol></div></section>
+<div id="marker-host" class="clip marker" data-start="17.3" data-duration="3.5" data-track-index="2" data-composition-id="marker-highlight" data-composition-src="compositions/components/marker-highlight.html" data-variable-values='{"text":"剩余费用待核对","emphasis_word":"待核对","style":"underline","draw_at":0.4}'></div>
+<div id="cap-01" class="clip caption" data-start="0.370" data-duration="3.390" data-track-index="3" data-track-kind="captions"><span>我拿小美这张住院账单，跟你一起看。</span></div>
+<div id="cap-02" class="clip caption" data-start="4.330" data-duration="1.440" data-track-index="3" data-track-kind="captions"><span>医保已经结算了，</span></div>
+<div id="cap-03" class="clip caption" data-start="6.000" data-duration="2.820" data-track-index="3" data-track-kind="captions"><span>手里还有惠民保和百万医疗险。</span></div>
+<div id="cap-04" class="clip caption" data-start="9.220" data-duration="2.920" data-track-index="3" data-track-kind="captions"><span>剩下的钱，两份能接着报吗？</span></div>
+<div id="cap-05" class="clip caption" data-start="12.672" data-duration="2.100" data-track-index="3" data-track-kind="captions"><span>我先把已经报过的划掉。</span></div>
+<div id="cap-06" class="clip caption" data-start="15.182" data-duration="1.950" data-track-index="3" data-track-kind="captions"><span>这部分费用不能再报。</span></div>
+<div id="cap-07" class="clip caption" data-start="17.502" data-duration="2.930" data-track-index="3" data-track-kind="captions"><span>剩下的，我拿另一份保单来对。</span></div>
+<div id="cap-08" class="clip caption" data-start="20.632" data-duration="2.710" data-track-index="3" data-track-kind="captions"><span>先看哪些费用在保障范围里，</span></div>
+<div id="cap-09" class="clip caption" data-start="23.542" data-duration="1.970" data-track-index="3" data-track-kind="captions"><span>再看要扣多少免赔额、</span></div>
+<div id="cap-10" class="clip caption" data-start="25.642" data-duration="1.200" data-track-index="3" data-track-kind="captions"><span>按什么比例赔。</span></div>
+<audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="28.275" data-track-index="4" data-volume="1"></audio>
+<div id="cover-hold" class="clip end" data-start="28.3" data-duration="1.7" data-track-index="5"><img id="episode-cover" src="assets/cover.jpg" alt="EP002 本期原有封面"></div>
+</main>
+<script>
+const timeline = gsap.timeline({paused:true});
+timeline.from('#bill-before',{y:38,opacity:0,duration:.55,ease:'power2.out'},0)
+ .from('#opening-note',{x:35,opacity:0,duration:.55,ease:'power2.out'},.42)
+ .from('#policy-labels',{y:24,opacity:0,duration:.4,ease:'power2.out'},6)
+ .from('#check-note',{x:30,opacity:0,duration:.4,ease:'power2.out'},12.51)
+ .from('#strike',{scaleX:0,duration:.45,ease:'power2.out'},12.672)
+ .from('#coverage',{x:25,opacity:0,duration:.35},20.632)
+ .from('#deductible',{x:25,opacity:0,duration:.35},23.542)
+ .from('#rate',{x:25,opacity:0,duration:.35},25.642)
+ .from('#episode-cover',{scale:.97,opacity:0,duration:.35},28.3);
+window.__timelines=window.__timelines||{};
+window.__timelines['lily-ep002']=timeline;
+</script>
+</body>
+</html>

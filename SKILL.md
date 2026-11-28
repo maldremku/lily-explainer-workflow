@@ -32,7 +32,7 @@ description: Lily 科普视频工作流。用户给文章、ima 笔记或微信�
 1. **选题。** 微信优先用 TikHub 微信 MCP 的 fetch_article_detail_h5 一次提取正文、图表和图片。ima 用可用的 ima 工具或分享页。将出处、日期、受众与核心问题写入 topic.md。
 2. **写作入库。** 在 article.md 逐项记录依据、地区、条款版本、有效期和给付条件。记录现有素材来源和权限，准备适合本期的风格对比。
 3. **文章转口播。** 用 human-writing 或离线规则写 script.md 和 beats.json，选一个推荐风格写口播草稿。**确认一 — 事实与定调。** 一次提交事实核查表、风格对比和口播稿。用户改选风格时随确认意见改写口播；仅在修改改变已确认的事实或用户要求另审时追加确认。
-4. **配音。** 用项目内的 [doubao-voice-clone](.agents/skills/doubao-voice-clone/SKILL.md) 按 beats 的 ID 合成原始配音，或导入用户提供的文件。运行 `python3 scripts/concat_audio.py <单集目录> --rate 1.25` 先定速，再统一采样率与响度，按最终样本数生成段落时间。基于定稿音频用配音时间戳（按实际定速结果换算并核对）或 ASR 生成逐句或逐词 cues。工具结果不足时人工标注关键触发点，并在 review.md 记下其余估时范围。
+4. **配音。** 用项目内的 [lily-doubao-voice-clone](.agents/skills/lily-doubao-voice-clone/SKILL.md) 按 beats 的 ID 合成原始配音，或导入用户提供的文件。运行 `python3 scripts/concat_audio.py <单集目录> --rate 1.25` 先定速，再统一采样率与响度，按最终样本数生成段落时间。基于定稿音频用配音时间戳（按实际定速结果换算并核对）或 ASR 生成逐句或逐词 cues。工具结果不足时人工标注关键触发点，并在 review.md 记下其余估时范围。
 5. **分镜与素材。** 以最终时间戳写 storyboard.json。登记画面文字、镜头动作、触发句、素材 ID 和授权。按 asset-policy.md 和 style.md 选材，检查预估触发点和加工素材的专业准确性。
 6. **样片。** 在同一 Remotion 工程按定稿音频时间轴截取约 30 秒。起步项目见 assets/remotion-starter。先试听、抽帧并检查字幕与高亮。**确认二 — 样片与听感。** 一次提交画面、配音及节奏，确认后渲染全片。
 7. **成片。** 直接在 Remotion 按最终帧率渲染，时间轴已反映目标倍速。运行 `scripts/qa_verify.sh <单集目录> <成片.mp4> <抽帧输出目录>`。逐张检查导出画面中的字幕、限定条件和安全区，交付 MP4、工程和素材来源说明，并注明对齐精度。

@@ -1,5 +1,5 @@
 ---
-name: doubao-voice-clone
+name: lily-doubao-voice-clone
 description: 豆包音色复制 Skill。使用火山引擎豆包声音复刻（ICL）音色，把任意文本/台词稿合成为还原版配音，并按时间线对齐拼接成完整音轨，可替换视频原音轨。当用户要求「用豆包音色配音/换配音」「声音复刻」「音色克隆」「还原版配音」「把某段配音换成我的音色」，或提供了豆包 API Key、音色 ID（S_ 开头）并要求合成语音时使用。涉及豆包语音合成、音色复制、配音替换、旁白生成场景均适用。
 agent_created: true
 ---

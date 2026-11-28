@@ -1,0 +1,60 @@
+name: HyperFrames evaluation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  HYPERFRAMES_NO_TELEMETRY: "1"
+  DO_NOT_TRACK: "1"
+  HYPERFRAMES_SKIP_SKILLS: "1"
+  HYPERFRAMES_NO_UPDATE_CHECK: "1"
+  HYPERFRAMES_VERSION: "0.9.104"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: experiments/hyperframes/sample
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Prepare dependencies and synthetic test inputs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          mkdir -p assets
+          npm pack gsap@3.14.2 --silent --pack-destination "$RUNNER_TEMP"
+          tar -xOzf "$RUNNER_TEMP/gsap-3.14.2.tgz" package/dist/gsap.min.js > assets/gsap.min.js
+          curl --fail --silent --show-error --location --retry 2 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf' --output assets/noto-sans-sc.ttf
+          curl --fail --silent --show-error --location --retry 2 'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/OFL.txt' --output assets/OFL-NotoSansSC.txt
+          ffmpeg -v error -f lavfi -i 'sine=frequency=440:sample_rate=48000:duration=28.275' -af volume=0.1 assets/voice.wav
+          ffmpeg -v error -f lavfi -i 'color=c=0xe8d2ae:s=960x540' -frames:v 1 assets/cover.jpg
+      - name: Check and render locally
+        run: |
+          npx --yes "hyperframes@${HYPERFRAMES_VERSION}" browser ensure
+          npx --yes "hyperframes@${HYPERFRAMES_VERSION}" check --json > check.json
+          npx --yes "hyperframes@${HYPERFRAMES_VERSION}" render --workers 2 --quality looks --output sample.mp4
+          ffprobe -v error -show_streams -show_format -of json sample.mp4 > probe.json
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const {streams, format} = JSON.parse(readFileSync('probe.json'));
+          const video = streams.find((stream) => stream.codec_type === 'video');
+          assert.deepEqual([video.width, video.height, video.r_frame_rate], [1920, 1080, '30/1']);
+          assert(streams.some((stream) => stream.codec_type === 'audio'));
+          assert(Math.abs(Number(format.duration) - 30) < 0.15);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hyperframes-synthetic-smoke-test
+          path: |
+            experiments/hyperframes/sample/check.json
+            experiments/hyperframes/sample/probe.json
+            experiments/hyperframes/sample/sample.mp4

@@ -32,7 +32,7 @@
 | --- | --- |
 | 读取微信公众号或 ima 笔记 | 分别使用 TikHub 微信公众号 MCP 或可用的 ima 工具、分享链接。也可以直接提供正文和素材。 |
 | 润色中文口播 | 可用时使用 `human-writing`，也可以使用内置口播规则。 |
-| 生成豆包配音 | 使用 `doubao-voice-clone`，从安全配置读取 `DOUBAO_API_KEY`，并选择本人或已获授权的音色。已有配音可以直接导入。 |
+| 生成豆包配音 | 使用项目内的 [doubao-voice-clone](.agents/skills/doubao-voice-clone/SKILL.md)，从安全配置读取 `DOUBAO_API_KEY`，并选择本人或已获授权的音色。已有配音可以直接导入。 |
 | 初始化、处理音频与检查成片 | Python 3、FFmpeg、ffprobe。 |
 | 渲染样片和成片 | Node.js、npm、Remotion，以及可用的 Chrome 或 Chromium。 |
 

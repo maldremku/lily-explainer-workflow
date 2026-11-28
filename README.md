@@ -30,3 +30,8 @@
 每期用 [16 种风格预设](references/style-library.md) 起步，选定后写入 style.md。素材可来自自有库、外部授权库、已有素材的 AI 加工、AI 原创、程序化图形或权威资料。每期的复用与加工约定记在 asset-policy.md。详见 [素材策略](references/asset-strategy.md)。
 
 本仓库的自定义 Skill 入口在 [SKILL.md](SKILL.md)。Creative Style 和 Asset Strategy 随入口提供配置模板，可在同一次调用中使用。human-writing 和 doubao-voice-clone 由各自的安装位置提供。
+
+
+## 在终端初始化和验证
+
+运行 `python3 scripts/init_episode.py <项目根目录>` 初始化单集。填写 beats.json 并将配音按段落 ID 放入 voice-segments，运行 `python3 scripts/concat_audio.py <单集目录>`。填写分镜后进入单集的 remotion 目录，执行 `npm install` 和 `npm run studio`。导出时执行 `npm run render -- ../exports/final.mp4`，再用 `scripts/qa_verify.sh` 检查规格并抽帧。详见 [数据契约](references/schemas.md)。

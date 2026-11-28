@@ -12,7 +12,9 @@
 
 已经有偏好的话，可以一起给出受众、发布平台、画幅、目标时长、配音和可用素材。横版默认 1080p、30 fps，原速口播约 90–120 秒，成片默认以 1.25 倍速导出并保留音高。
 
-## 单独使用素材策略
+## 单独使用自定义 Skills
+
+只想选定本期风格时，可以调用 `$lily-creative-style`，并附上主题、文章或参考图。要单独安装，把 `skills/lily-creative-style/` 放入个人 Skills 目录。若希望离线查阅示意图，可同时复制根目录的 `STYLE-GUIDE.md` 和 `assets/style-guide/` 到该 Skill 的相同相对位置。 [Creative Style Skill](skills/lily-creative-style/SKILL.md) · [带图风格指南](STYLE-GUIDE.md)
 
 只想为分镜选素材时，可以调用 `$lily-asset-strategy`，并附上分镜、风格或可用素材库。要单独安装，把仓库内的 `skills/lily-asset-strategy/` 放入个人 Skills 目录。 [素材策略说明](skills/lily-asset-strategy/SKILL.md)
 

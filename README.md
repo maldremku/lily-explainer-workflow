@@ -1,37 +1,56 @@
 # Lily Explainer Workflow
 
-在 Codex 中调用 `$lily-explainer-workflow`，附上文章或链接，即可启动科普视频制作。每期先定创作风格，再做口播、配音、分镜和样片。样片确认后，用同一个 Remotion 工程完成全片。
+在 Codex 里把文章、微信公众号内容或 ima 笔记做成科普视频。你可以从一篇文章开始，也可以带着口播稿、配音或分镜继续做。工作流会交付 MP4、可编辑的 Remotion 工程和素材来源记录。
 
-## 首次使用
+## 开始制作
 
-工作流会根据本期输入和交付要求检查环境，并提示需要配置的项目。已有的连接和软件可以直接复用。
+已安装的用户可以直接调用：
 
-| 能力 | 配置或软件 | 何时需要 |
-| --- | --- | --- |
-| 微信文章和配图 | 在 Codex 中连接并授权 TikHub 微信公众号 MCP | 输入是微信公众号链接时 |
-| ima 笔记 | 使用可用的 ima 工具或可访问的分享链接 | 输入是 ima 笔记时 |
-| 中文口播润色 | 可用的 `human-writing` Skill | 改写口播时 |
-| 豆包配音 | 接入 `doubao-voice-clone`，通过环境或安全配置提供 `DOUBAO_API_KEY`，选择本人或有权使用的复刻音色 | 需要豆包合成时。也可直接导入已有音频 |
-| 视频制作和渲染 | Node.js、npm、Remotion，以及 Remotion 可用的 Chrome 或 Chromium | 输出样片或成片时 |
-| 加速和规格验证 | FFmpeg、ffprobe | 变速导出和检查 MP4 时 |
-| AI 素材加工与生成 | 可用的图像编辑或生成工具，例如 ImageGen | 现有素材需要风格转换或补充原创素材时 |
+> 用 `$lily-explainer-workflow` 把下面这篇文章做成科普视频。先给我几种适合这期的创作风格。
 
-也可以直接提供正文、图片和配音文件，然后从对应阶段继续。API Key 放在安全配置里，与文章、工程和仓库文件分开保存。
+首次安装时，把整个仓库目录放进个人 Skills 目录 `~/.agents/skills/lily-explainer-workflow/`。工作流入口和制作所需文件随仓库提供。 [SKILL.md](SKILL.md)
 
-## 调用示例
+已经有偏好的话，可以一起给出受众、发布平台、画幅、目标时长、配音和可用素材。横版默认 1080p、30 fps，原速口播约 90–120 秒，成片默认以 1.25 倍速导出并保留音高。
 
-> 用 `$lily-explainer-workflow` 把这篇文章做成科普视频，先给我几种适合这期的 Creative Style。链接见下方。
+## 每期怎么走
 
-[查看七阶段工作流](SKILL.md)
+1. **选题与事实核查。** 确定视频要回答的问题，把关键说法和证据写进单集底稿。
+2. **确认事实、风格与口播。** 有指定风格就沿用。需要比较时，用同一个知识点展示 3–4 种开场、画面和声音节奏。将确认结果记入单集 `style.md`。 [创作风格选择指南](STYLE-GUIDE.md)
+3. **配音、分镜与样片。** 先将配音调到目标速度，再对齐字幕和动效。按镜头挑选自有或授权素材，也可加工已有素材或按需生成。交付约 30 秒样片供确认。 [素材策略](references/asset-strategy.md)
+4. **确认样片后交付成片。** 用同一工程完成全片，检查音画、字幕和成片规格。返修时从受影响的稿件、音频或镜头继续。
 
+## 首次使用所需工具
 
-## 选风格与素材
+| 本期任务 | 工具或接入方式 |
+| --- | --- |
+| 读取微信公众号或 ima 笔记 | 分别使用 TikHub 微信公众号 MCP 或可用的 ima 工具、分享链接。也可以直接提供正文和素材。 |
+| 润色中文口播 | 可用时使用 `human-writing`，也可以使用内置口播规则。 |
+| 生成豆包配音 | 使用 `doubao-voice-clone`，从安全配置读取 `DOUBAO_API_KEY`，并选择本人或已获授权的音色。已有配音可以直接导入。 |
+| 初始化、处理音频与检查成片 | Python 3、FFmpeg、ffprobe。 |
+| 渲染样片和成片 | Node.js、npm、Remotion，以及可用的 Chrome 或 Chromium。 |
 
-每期用 [16 种风格预设](references/style-library.md) 起步，选定后写入 style.md。素材可来自自有库、外部授权库、已有素材的 AI 加工、AI 原创、程序化图形或权威资料。每期的复用与加工约定记在 asset-policy.md。详见 [素材策略](references/asset-strategy.md)。
+工作流会按本期需求提示缺少的配置。详细检查项见 [环境与离线口播](references/setup.md)。
 
-本仓库的自定义 Skill 入口在 [SKILL.md](SKILL.md)。Creative Style 和 Asset Strategy 随入口提供配置模板，可在同一次调用中使用。human-writing 和 doubao-voice-clone 由各自的安装位置提供。
+## 从终端运行
 
+在仓库根目录初始化单集：
 
-## 在终端初始化和验证
+```sh
+python3 scripts/init_episode.py /path/to/project
+```
 
-运行 `python3 scripts/init_episode.py <项目根目录>` 初始化单集。填写 beats.json 并将配音按段落 ID 放入 voice-segments，运行 `python3 scripts/concat_audio.py <单集目录>`。填写分镜后进入单集的 remotion 目录，执行 `npm install` 和 `npm run studio`。导出时执行 `npm run render -- ../exports/final.mp4`，再用 `scripts/qa_verify.sh` 检查规格并抽帧。详见 [数据契约](references/schemas.md)。
+填写该集的 `beats.json`，将分段配音按 ID 放入 `voice-segments/`，再生成定速音轨和时间戳：
+
+```sh
+python3 scripts/concat_audio.py /path/to/project/episodes/EP001 --rate 1.25
+```
+
+填写分镜后进入该集的 `remotion/` 目录，安装依赖并打开 Studio。确认样片后导出：
+
+```sh
+npm install
+npm run studio
+npm run render -- ../exports/final.mp4
+```
+
+回到仓库根目录，可运行 `scripts/qa_verify.sh <单集目录> <成片.mp4> <抽帧输出目录>` 检查规格和抽帧。字段和目录说明见 [单集数据契约](references/schemas.md)。

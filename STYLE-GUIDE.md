@@ -11,24 +11,26 @@
 
 ## 16 种预设
 
-| 风格 | 叙事与画面 |
-| --- | --- |
-| 温暖绘本 | 从家庭小事进入主题，柔和插画、舒缓翻页。 |
-| 趣味编辑 | 先提出一个常见误解，再用拼贴、标记和排版拆解。EP001 的动态拼贴可归入此类。 |
-| 趣味科学 | 用可视实验、因果动画和简洁模型讲机制。 |
-| 手绘笔记 | 像在纸上边讲边画，箭头和圈注随口播出现。 |
-| 日系极简 | 留白、克制用色和缓慢切换，突出单个重点。 |
-| 黏土定格 | 用微缩道具和逐帧质感讲带角色的故事。 |
-| 温情纪录片 | 从真实人物、生活环境或实地画面展开，叙述自然。 |
-| 高级动态演讲 | 用大字、章节和图示组织讲解，节奏清楚。 |
-| 复古剪纸拼贴 | 用纸张、剪影和套色展示对比或反差。 |
-| 等距微缩世界 | 从俯视小场景展示系统、多方角色或资源流向。 |
-| 趣味漫画 | 用分格、角色对白和镜头停顿带出知识点。 |
-| 专业医学插画 | 用准确结构、图例和清楚的方位标注讲专业概念。 |
-| 软萌 3D 动画 | 用圆润角色、道具和柔和光影讲抽象概念。 |
-| 水彩治愈 | 轻笔触、过渡留白与低声量，适合生活关怀题材。 |
-| 数据故事 | 让数据逐步出现，展示变化、对比及结论来源。 |
-| 电影化生活 | 用生活动作、环境声和镜头组接建立情境。 |
+以下为 AI 生成的风格示意。多数图片围绕家长和孩子查看就医单据展开，便于对照构图、材质和光线。统计图形与医学插图也仅作视觉示意。
+
+| 风格 | 画面示意 | 叙事与画面 |
+| --- | --- | --- |
+| **温暖绘本** | <img src="assets/style-guide/warm-storybook.jpg" alt="温暖绘本示意" width="300"> | 从家庭小事进入主题，柔和插画、舒缓翻页。 |
+| **趣味编辑** | <img src="assets/style-guide/playful-editorial.jpg" alt="趣味编辑示意" width="300"> | 先提出一个常见误解，再用拼贴、标记和排版拆解。EP001 的动态拼贴可归入此类。 |
+| **趣味科学** | <img src="assets/style-guide/playful-science.jpg" alt="趣味科学示意" width="300"> | 用可视实验、因果动画和简洁模型讲机制。 |
+| **手绘笔记** | <img src="assets/style-guide/hand-drawn-notes.jpg" alt="手绘笔记示意" width="300"> | 像在纸上边讲边画，箭头和圈注随口播出现。 |
+| **日系极简** | <img src="assets/style-guide/japanese-minimal.jpg" alt="日系极简示意" width="300"> | 留白、克制用色和缓慢切换，突出单个重点。 |
+| **黏土定格** | <img src="assets/style-guide/clay-stop-motion.jpg" alt="黏土定格示意" width="300"> | 用微缩道具和逐帧质感讲带角色的故事。 |
+| **温情纪录片** | <img src="assets/style-guide/warm-documentary.jpg" alt="温情纪录片示意" width="300"> | 从真实人物、生活环境或实地画面展开，叙述自然。 |
+| **高级动态演讲** | <img src="assets/style-guide/motion-keynote.jpg" alt="高级动态演讲示意" width="300"> | 用大字、章节和图示组织讲解，节奏清楚。 |
+| **复古剪纸拼贴** | <img src="assets/style-guide/retro-cut-paper.jpg" alt="复古剪纸拼贴示意" width="300"> | 用纸张、剪影和套色展示对比或反差。 |
+| **等距微缩世界** | <img src="assets/style-guide/isometric-miniature.jpg" alt="等距微缩世界示意" width="300"> | 从俯视小场景展示系统、多方角色或资源流向。 |
+| **趣味漫画** | <img src="assets/style-guide/playful-comic.jpg" alt="趣味漫画示意" width="300"> | 用分格、角色对白和镜头停顿带出知识点。 |
+| **专业医学插画** | <img src="assets/style-guide/medical-illustration.jpg" alt="专业医学插画示意" width="300"> | 用准确结构、图例和清楚的方位标注讲专业概念。 |
+| **软萌 3D 动画** | <img src="assets/style-guide/soft-3d.jpg" alt="软萌 3D 动画示意" width="300"> | 用圆润角色、道具和柔和光影讲抽象概念。 |
+| **水彩治愈** | <img src="assets/style-guide/soothing-watercolor.jpg" alt="水彩治愈示意" width="300"> | 轻笔触、过渡留白与低声量，适合生活关怀题材。 |
+| **数据故事** | <img src="assets/style-guide/data-story.jpg" alt="数据故事示意" width="300"> | 让数据逐步出现，展示变化、对比及结论来源。 |
+| **电影化生活** | <img src="assets/style-guide/cinematic-lifestyle.jpg" alt="电影化生活示意" width="300"> | 用生活动作、环境声和镜头组接建立情境。 |
 
 ## style.md 记录项
 
